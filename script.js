@@ -30,18 +30,17 @@ document.addEventListener("DOMContentLoaded", function () {
             messages.push("Password must be at least 6 characters long.");
         }
 
-        // Display feedback
+        // Make feedback visible
         feedbackDiv.style.display = "block";
 
-        if (isValid === false) {
-            feedbackDiv.style.backgroundColor = "#ffbaba";
-            feedbackDiv.style.color = "#d8000c";
-            feedbackDiv.innerText = messages.join("\n");
+        // Feedback logic
+        if (isValid === true) {
+            feedbackDiv.textContent = "Registration successful!";
+            feedbackDiv.style.color = "#28a745";
         } else {
-            feedbackDiv.style.backgroundColor = "#d4edda";
-            feedbackDiv.style.color = "#155724";
-            feedbackDiv.innerText = "Registration successful!";
-            form.reset();
+            feedbackDiv.innerHTML = messages.join("<br>");
+            feedbackDiv.style.color = "#dc3545";
         }
     });
 });
+
